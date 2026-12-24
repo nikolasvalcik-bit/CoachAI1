@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101714">
+<title>CoachAI</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="logo">
+<div class="logo-icon">C</div>
+<div>
+<strong>CoachAI</strong>
+<small>FOOTBALL MANAGER</small>
+</div>
+</div>
+
+<div class="menu-label">HLAVNÍ MENU</div>
+
+<nav>
+<button class="nav-btn active" data-page="dashboard">▦ Přehled</button>
+<button class="nav-btn" data-page="generator">✦ Generátor tréninků</button>
+<button class="nav-btn" data-page="exercises">⚽ Knihovna cvičení</button>
+<button class="nav-btn" data-page="planner">▤ Týdenní plánovač</button>
+<button class="nav-btn" data-page="history">◷ Historie</button>
+<button class="nav-btn" data-page="settings">⚙ Nastavení</button>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="sidebar-footer">CoachAI © 2026</div>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div>
+<span class="welcome">FOTBALOVÝ ASISTENT</span>
+<h2 id="pageTitle">Přehled</h2>
+</div>
+<div class="top-actions">
+<span class="status"><span class="status-dot"></span> Systém připraven</span>
+<div class="avatar">T</div>
+</div>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<div class="hero">
+<div>
+<span class="hero-label">VÍTEJ V COACHAI</span>
+<h1>Trénuj chytřeji.<br><span>Vyhrávej společně.</span></h1>
+<p>Plánuj tréninky, objevuj nová cvičení a měj svůj tým pod kontrolou.</p>
+<button class="primary-btn" onclick="showPage('generator')">✦ Vytvořit trénink</button>
+</div>
+<div class="hero-ball">⚽</div>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card">
+<span>VYTVOŘENÉ TRÉNINKY</span>
+<h2 id="statTrainings">0</h2>
+<small>Celkem uložených plánů</small>
+</div>
+<div class="stat-card">
+<span>CVIKY V KNIHOVNĚ</span>
+<h2 id="statExercises">12</h2>
+<small>Připravená inspirace</small>
+</div>
+</div>
+
+<div class="section-heading">
+<div>
+<h2>Rychlé akce</h2>
+<p>Co chceš dnes udělat?</p>
+</div>
+</div>
+
+<div class="quick-grid">
+<button class="quick-card" onclick="showPage('generator')">
+<span>✦</span>
+<strong>Nový trénink</strong>
+<small>Vytvoř plán pro svůj tým</small>
+</button>
+<button class="quick-card" onclick="showPage('exercises')">
+<span>⚽</span>
+<strong>Prohlédnout cvičení</strong>
+<small>Najdi inspiraci na hřiště</small>
+</button>
+<button class="quick-card" onclick="showPage('planner')">
+<span>▤</span>
+<strong>Týdenní plán</strong>
+<small>Naplánuj celý týden</small>
+</button>
+</div>
+
+<div class="section-heading">
+<div>
+<h2>Poslední tréninky</h2>
+<p>Tvoje uložené plány</p>
+</div>
+<button class="text-btn" onclick="showPage('history')">Zobrazit vše →</button>
+</div>
+<div id="recentTrainings" class="training-list"></div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generator" class="page">
+<div class="section-heading">
+<div>
+<h2>Generátor tréninků</h2>
+<p>Připrav si trénink podle potřeb svého týmu.</p>
+</div>
+</div>
+
+<div class="content-card">
+<form id="trainingForm">
+<div class="form-grid">
+<label>
+Věková kategorie
+<select id="age">
+<option>U9</option>
+<option>U11</option>
+<option selected>U13</option>
+<option>U15</option>
+<option>U17</option>
+<option>Dospělí</option>
+</select>
+</label>
+
+<label>
+Délka tréninku
+<select id="duration">
+<option value="60">60 minut</option>
+<option value="75" selected>75 minut</option>
+<option value="90">90 minut</option>
+</select>
+</label>
+
+<label>
+Počet hráčů
+<input id="players" type="number" min="4" max="30" value="16">
+</label>
+
+<label>
+Zaměření tréninku
+<select id="focus">
+<option value="přihrávky">Přihrávky</option>
+<option value="vedení míče">Vedení míče</option>
+<option value="zakončení">Zakončení</option>
+<option value="spolupráce">Týmová spolupráce</option>
+<option value="technika">Fotbalová technika</option>
+<option value="obrana">Obranná činnost</option>
+</select>
+</label>
+
+<label>
+Úroveň týmu
+<select id="level">
+<option>Začátečníci</option>
+<option selected>Mírně pokročilí</option>
+<option>Pokročilí</option>
+</select>
+</label>
+</div>
+
+<button class="primary-btn full-btn" type="submit">✦ Vygenerovat trénink</button>
+</form>
+</div>
+
+<div id="generatedResult"></div>
+</section>
+
+<!-- EXERCISES -->
+<section id="exercises" class="page">
+<div class="section-heading">
+<div>
+<h2>Knihovna cvičení</h2>
+<p>Inspirace pro každý fotbalový trénink.</p>
+</div>
+</div>
+
+<input id="exerciseSearch" class="search-input" placeholder="Hledat cvičení...">
+
+<div class="filter-row">
+<button class="filter-btn active" data-filter="Vše">Vše</button>
+<button class="filter-btn" data-filter="Technika">Technika</button>
+<button class="filter-btn" data-filter="Přihrávky">Přihrávky</button>
+<button class="filter-btn" data-filter="Zakončení">Zakončení</button>
+<button class="filter-btn" data-filter="Kondice">Kondice</button>
+<button class="filter-btn" data-filter="Obrana">Obrana</button>
+</div>
+
+<div id="exerciseGrid" class="exercise-grid"></div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="page">
+<div class="section-heading">
+<div>
+<h2>Týdenní plánovač</h2>
+<p>Organizuj tréninky svého týmu během týdne.</p>
+</div>
+</div>
+
+<div id="plannerContent" class="content-card">
+<div class="planner-grid">
+<label>Den
+<select id="plannerDay">
+<option>Pondělí</option>
+<option>Úterý</option>
+<option>Středa</option>
+<option>Čtvrtek</option>
+<option>Pátek</option>
+<option>Sobota</option>
+<option>Neděle</option>
+</select>
+</label>
+<label>Čas
+<input id="plannerTime" type="time" value="17:00">
+</label>
+<label>Zaměření
+<input id="plannerFocus" placeholder="Např. zakončení">
+</label>
+</div>
+<button class="primary-btn" onclick="addPlannerItem()">+ Přidat do plánu</button>
+<div id="plannerList" class="planner-list"></div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+<div class="section-heading">
+<div>
+<h2>Historie tréninků</h2>
+<p>Všechny tvoje uložené tréninkové plány.</p>
+</div>
+</div>
+<div id="historyList" class="training-list"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+<div class="section-heading">
+<div>
+<h2>Nastavení</h2>
+<p>Uprav si základní údaje o svém týmu.</p>
+</div>
+</div>
+
+<div class="content-card settings-card">
+<label>Název trenéra
+<input id="coachName" placeholder="Např. Jan Novák">
+</label>
+<label>Název týmu
+<input id="teamName" placeholder="Např. FK Praha U13">
+</label>
+<button class="primary-btn" onclick="saveSettings()">Uložit nastavení</button>
+
+<hr>
+<h3>Lokální data</h3>
+<p>Všechna data této demo aplikace jsou uložena v tomto prohlížeči.</p>
+<button class="danger-btn" onclick="clearData()">Smazat všechna data</button>
+</div>
+</section>
+
+<footer class="main-footer">
+CoachAI · Trénuj chytřeji.
+</footer>
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
